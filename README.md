@@ -1,34 +1,38 @@
-# Project 01 - Basic LAN Network
+# My LAN in Cisco Packet Tracer
 
-## Project Status
-Planned - Currently studying the required networking concepts.
+Can two PCs communicate when the link to their router is down?
+I tested this in the New York branch of my Packet Tracer lab.
 
-## Overview
-This is my first practical networking project as part
-of my CCNA learning journey using Jeremy's IT Lab.
+## What I built
 
-## Project Objectives
-- Understand basic LAN connectivity.
-- Understand the functions of switches and end devices.
-- Configure IPv4 addresses.
-- Connect devices using Cisco Packet Tracer.
-- Test network connectivity using ping.
-- Identify and troubleshoot basic connectivity issues.
+I connected PC1 and PC2 to the same Cisco 2960 switch and assigned
+their IPv4 addresses manually.
 
-## Tools
-- Cisco Packet Tracer
-- Jeremy's IT Lab
-- GitHub
+| Device | IPv4 address | Subnet mask |
+|---|---|---|
+| PC1 | 192.168.1.10 | 255.255.255.0 |
+| PC2 | 192.168.1.20 | 255.255.255.0 |
 
-## Learning Approach
-1. Study the relevant networking concepts.
-2. Design the network topology.
-3. Build and configure the network.
-4. Test and troubleshoot connectivity.
-5. Document the results and lessons learned.
+I left the default gateway unset on both PCs.
 
-## Project Files
-Coming soon.
+## How I tested it
 
-## Lessons Learned
-To be updated upon completion.
+1. From PC1, I ran `ping 192.168.1.20` and received 4 out of 4 replies.
+2. On PC1, I ran `arp -a` and saw a dynamic entry for PC2.
+   It showed the MAC address PC1 had learned for `192.168.1.20`.
+3. From PC2, I ran `ping 192.168.1.10` and also received 4 out of 4 replies.
+
+![PC1 pinging PC2 and displaying its ARP entry](ping-and-arp.png)
+
+![PC2 successfully pinging PC1](reverse-ping.png)
+
+## What I learned
+
+Both PCs were on the same subnet. PC1 used ARP to learn PC2’s MAC address
+and sent the traffic through the switch. That explains why the ping worked
+even with the router link down.
+
+## Try the lab
+
+Download `first-lan.pkt` and open it in Cisco Packet Tracer.
+On PC1, open Desktop → Command Prompt and run `ping 192.168.1.20`.
